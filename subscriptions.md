@@ -1,3 +1,4 @@
+
 > with subscriptions, we can send data to client in a schema defined format. `ApolloServer` uses `websockets` to achieve this.
 
 ## Mechanism
@@ -45,7 +46,7 @@ function resolverGenerator(postgres){
 					({[TASKS_CHANGED]: {token}}, {token: _token}) => token === _token  
 			  )  
 		 }
- };
+	 };
 }
 ```
 
