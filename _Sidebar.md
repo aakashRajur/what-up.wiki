@@ -1,4 +1,3 @@
-
 * **Server**
 	* [graphQL](https://github.com/aakashRajur/what-up/wiki/graphQL)
 	* [resolvers](https://github.com/aakashRajur/what-up/wiki/resolver)
