@@ -71,5 +71,5 @@ export default function getApolloClient() {
 * `onError` is also a middleware to enable error logging.
 * `split` distributes requests to `ApolloClient` between `httpLink` and `wsLink` based on the type of operation.
 
-See [DOCS](https://www.apollographql.com/docs/react/advanced/network-layer.html)
+See [DOCS](https://www.apollographql.com/docs/react/advanced/network-layer.html)  
 Explore more at [src/graphql/client.js](https://github.com/aakashRajur/what-up/blob/master/src/graphql/client.js)
