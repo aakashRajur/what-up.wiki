@@ -1,4 +1,5 @@
 
+
 > with subscriptions, we can send data to client in a schema defined format. `ApolloServer` uses `websockets` to achieve this.
 
 ## Mechanism
@@ -22,31 +23,31 @@ const getPublisher = require('../modules/publisher');
 const publisher = getPublisher();
 
 function resolverGenerator(postgres){
-	return {
-		Subscription: {
-			[TASKS_CHANGED]: {
-				subscribe: withFilter(
-					(_, {token}) => {
-						//extra logic to send user tasks stats as 
-						//soon as a connection is established
-						try {
-							const user = decodeSession(token);
-							publisher.notifyDeferred(TASKS_CHANGED,
-								async () => ({  
-								...await getStats(user),
-								token
-								})
-							); 
-						} catch (e) {
-							console.error(e);
-						}
-						//this is the main thing that is required from the resolver
-						return publisher.asyncIterator([TASKS_CHANGED]);
-					},
-					({[TASKS_CHANGED]: {token}}, {token: _token}) => token === _token  
-			  )  
-		 }
-	 };
+  return {
+    Subscription: {
+      [TASKS_CHANGED]: {
+        subscribe: withFilter(
+          (_, {token}) => {
+            //extra logic to send user tasks stats as 
+            //soon as a connection is established
+            try {
+              const user = decodeSession(token);
+              publisher.notifyDeferred(TASKS_CHANGED,
+                async () => ({
+                  ...await getStats(user),
+                  token
+                })
+              ); 
+            } catch (e) {
+              console.error(e);
+            }
+            //this is the main thing that is required from the resolver
+            return publisher.asyncIterator([TASKS_CHANGED]);
+          },
+          ({[TASKS_CHANGED]: {token}}, {token: _token}) => token === _token
+        )
+      }
+   };
 }
 ```
 
