@@ -58,4 +58,4 @@ It's a spec that gives the ability to organise and maintain data flows while sta
 * `mutation -> add` method adds new task to user's task-list. 
 	* `description` is any string that describes user's new task.
 	* new task is automatically assigned `CREATED` TASK_STATUS upon addition.
-* You can further explore the schema at https://github.com/aakashRajur/what-up/blob/master/server/graphql/query.js
+* You can further explore the schema at [server/graphql/query.js](https://github.com/aakashRajur/what-up/blob/master/server/graphql/query.js)
