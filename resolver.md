@@ -1,19 +1,20 @@
+
 source can be found at https://github.com/aakashRajur/what-up/blob/master/server/graphql/resolver.js
  > here we link our abstract `graphQL` schema with code that actually provides you data in the defined format.
  ```jsx harmony
  function resolverGenerator(postgres) {
-	 return {
-		 Query: {
-			 tasks: async (root, {filter, timestamp}, context) => {
-				 return postgres.getTasks(context.user, filter);
-			 }
-		 },
-		 Mutation: {
-			 add: async (root, {description}, context) => {
-				 let result = await postgres.addTask(context.user, description);
-				 return result.add_task;
-			 } 
-		 }
+   return {
+     Query: {
+       tasks: async (root, {filter, timestamp}, context) => {
+         return postgres.getTasks(context.user, filter);
+       }
+     },
+     Mutation: {
+       add: async (root, {description}, context) => {
+         let result = await postgres.addTask(context.user, description);
+         return result.add_task;
+       } 
+     }
    };
 }
  ```
