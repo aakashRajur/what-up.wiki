@@ -7,3 +7,4 @@
 * **Client**
 	* [queries](https://github.com/aakashRajur/what-up/wiki/queries)
 	* [ApolloClient](https://github.com/aakashRajur/what-up/wiki/ApolloClient)
+	* [HOCs](https://github.com/aakashRajur/what-up/wiki/HOCs)
